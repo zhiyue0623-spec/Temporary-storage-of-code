@@ -2,7 +2,34 @@
 #define __DP2502_AM34100_H__
 
 
-u8 SensorsInfoCheck(void);
+
+
+
+
+
+
+
+void SystemHardWareInit(void);
+void SystemPolling(void);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

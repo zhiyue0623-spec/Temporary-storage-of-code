@@ -15,13 +15,26 @@
 #define DP2502_AM34101
 
 
+#define ENABLE_USE_UART         1
+#define ENABLE_IWDG							0
 
+#if (ENABLE_IWDG)
+#define DOG_FEED()							HAL_IWDG_Refresh(&hiwdg);
+#define DOG_INIT()							MX_IWDG_Init();
+#else
+#define DOG_FEED()							;
+#define DOG_INIT()							;
+#endif
+
+//MODBUS_EN和I2CS_EN不能同时开
 
 #ifdef DP2317_MF6600
 #define SPI1_EN									1
 #define EEPROM_EN								1
 #define RS485_EN								1
 #define I2CS_EN									0
+#define UART1_EN        				1
+#define MODBUS_EN								1
 
 #define ENABLE_USE_LHA7928      1
 #endif
@@ -31,6 +44,9 @@
 #define EEPROM_EN								0
 #define RS485_EN								0
 #define I2CS_EN									1
+#define UART3_EN        				1
+#define ENABLE_WIRELESS					1
+#define ENABLE_LORAWAN					1
 
 #define ENABLE_USE_LHA7928      0
 #endif
@@ -196,12 +212,17 @@ typedef struct
 	u16	Flag:				 1;
 } __TIMER_HandleBitTypeDef;
 
+typedef struct
+{
+	u32 number;
+}Timercount_HandleTypeDef;
+
 typedef union
 {
 	__SYS_HandleBitTypeDef State;	
   u8 Byte[2];
   u16 Word;	
-} TIMER_HandleTypeDef;
+}TIMER_HandleTypeDef;
 
 //
 typedef enum{

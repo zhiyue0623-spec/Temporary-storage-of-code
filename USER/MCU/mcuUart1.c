@@ -88,10 +88,10 @@ void StartDMAForUartRxdData(UART_HandleTypeDef *huartx)
 {
 	UartComm.RxIndex = 0;
 	UartComm.state.ReceivedData = 0;
-	//__HAL_DMA_DISABLE_IT(&hdma_usart1_rx,DMA_IT_HT);
+	//__HAL_DMA_DISABLE_IT(&hdma_usart3_rx,DMA_IT_HT);
+	__HAL_UART_CLEAR_IDLEFLAG(&huart3);	
 	__HAL_UART_ENABLE_IT(huartx, UART_IT_IDLE);
 	HAL_UART_Receive_DMA(huartx,UartComm.RxdData,RXD_MAX_DATA);
-	//memset((Uart1Comm.RxdData),0,RXD_MAX_DATA);
 }
 
 /* Function ------------------------------------------------------------------*/
@@ -124,17 +124,31 @@ void UartIdleError_Handler(UART_HandleTypeDef *huart)
   */
 void UartIdle_IRQHandler(UART_HandleTypeDef *huartx)
 {
-	 UartComm.RxIndex = RXD_MAX_DATA - __HAL_DMA_GET_COUNTER(&hdma_usart1_rx);        // 获取字节数	
+		if(huartx == &huart1)
+		{
+			UartComm.RxIndex = RXD_MAX_DATA - __HAL_DMA_GET_COUNTER(&hdma_usart1_rx); // 获取字节数	
+		}
+		if(huartx == &huart4)
+		{
+			UartComm.RxIndex = RXD_MAX_DATA - __HAL_DMA_GET_COUNTER(&hdma_usart4_rx); // 获取字节数	
+		}
+		if(huartx == &huart3)
+		{
+			UartComm.RxIndex = RXD_MAX_DATA - __HAL_DMA_GET_COUNTER(&hdma_usart3_rx); // 获取字节数	
+		}
+		HAL_UART_DMAStop(huartx);
 	 if(UartComm.RxIndex > 0) {
      __HAL_UART_DISABLE_IT(huartx, UART_IT_IDLE);
      UartComm.state.ReceivedData = 1;
-		 HAL_UART_DMAStop((UART_HandleTypeDef *)&huartx);
 	 }
 	 else {
-		  HAL_UART_DMAStop((UART_HandleTypeDef *)&huartx);
 			StartDMAForUartRxdData(huartx);
 	 }
-	 //StartDMAForUart1RxdData();  
 }
 
-
+void HAL_UARTEx_RTOCallback(UART_HandleTypeDef *huart)
+{
+  if(huart->Instance == WIRELESS_UART.Instance){
+		WIRELESS_UART_PeriodElapsedCallback(); 
+	}
+}

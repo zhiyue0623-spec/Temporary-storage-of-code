@@ -5,10 +5,23 @@
  
  #define COMM_REG_WIRTE_KEY_TIME		30
  #define COMM_REG_WIRTE_KEY					0XAA55
- #define COMM_REG_INSID_PASSWARD		0X53494152
- #define COMM_REG_INSID_WIRTE_KEY		0X41413535
+ #define COMM_REG_INSID_PASSWARD		0X53494152			//SIAR
+ #define COMM_REG_INSID_WIRTE_KEY		0X41413535			//AA55
  
- #define COMM_REG_SERIES_1 					   					(u16)0X0030
+#define COMM_REG_IAQI_VAL 					   					(u16)0X005E
+#define COMM_REG_TEMP_VAL 					   					(u16)0X005F
+#define COMM_REG_HUMI_VAL 					   					(u16)0X0060
+#define COMM_REG_PM1p0_VAL 					   					(u16)0X0061
+#define COMM_REG_PM2p5_VAL 					   					(u16)0X0062
+#define COMM_REG_PM10_VAL					   						(u16)0X0063
+#define COMM_REG_CO2_VAL 					   						(u16)0X0064
+#define COMM_REG_CH20_VAL 					   					(u16)0X0065
+#define COMM_REG_TVOC_VAL 					   					(u16)0X0066
+ 
+ 
+ 
+ 
+ #define COMM_REG_SERIES_1 					   					(u16)0X0030		//仪表号
  #define COMM_REG_SERIES_2 					   					(u16)0X0031
  #define COMM_REG_SERIES_3 					   					(u16)0X0032
  #define COMM_REG_SERIES_4 					   					(u16)0X0033
@@ -44,7 +57,7 @@
  #define COMM_REG_SPO2                         	(u16)0X0053
  #define COMM_REG_PR                           	(u16)0X0054
 
- #define COMM_REG_VERSION                      	(u16)0x007F
+ #define COMM_REG_VERSION                      	(u16)0x007F		//软件版本号
 
  #define COMM_REG_COMM_PROT					   					(u16)0X0080
  #define COMM_REG_COMM_ADDR                    	(u16)0X0081
@@ -142,6 +155,8 @@
  #define COMM_REG_MAP_SET_BASE 				    	0X0100
  #define COMM_REGC_BASE 										0x8000
  #define COMM_REGC_CALIB_DATA_BASE 					0xE000
+ #define COMM_REGC_WIRELESS_CMD          		0x7FE0  //无线模块指令透传
+ #define COMM_REG_END 											0X016C
  
  //内部寄存器
  #define COMM_REGC_SERIES_1                        0x8000  //序列号

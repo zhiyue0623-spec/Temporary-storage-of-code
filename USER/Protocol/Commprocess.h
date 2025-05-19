@@ -18,6 +18,7 @@ void ModBusCommProcessing(void);
 void StartReceivingUserData( void );
 void StartSendingUserData( void );
 void ReceivedDataProcessing(void);
+void SensorsCommProcessing(void);
 
 //__weak void TurnOffUserComm(void);
 //__weak u8 ModBusProtocolDetection(void);

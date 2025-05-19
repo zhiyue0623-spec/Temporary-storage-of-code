@@ -101,8 +101,10 @@ int main(void)
   MX_TIM7_Init();
   MX_ADC1_Init();
   MX_TIM15_Init();
-  //MX_IWDG_Init();
+  MX_IWDG_Init();
   MX_USART4_UART_Init();
+  MX_USART3_UART_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 	__HAL_DBGMCU_FREEZE_WWDG();     
 	SystemHardWareInit();
@@ -116,7 +118,7 @@ int main(void)
   while (1)
   {
 		SystemPolling();
-		//HAL_IWDG_Refresh(&hiwdg);
+		DOG_FEED();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

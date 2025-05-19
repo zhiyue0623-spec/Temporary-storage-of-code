@@ -130,3 +130,39 @@ u16 WordSubFunction(u16 minuend, u16 subtractor)
   return subResult;
 }
 
+u8 atohex(u8 data)
+{
+
+  if (data <= '9')
+    return (data-'0');
+  else
+    return (data-('A'-10));
+}
+u8 hextoa(u8 data)
+{
+
+  if (data <= 9)
+    return (data+'0');
+  else
+    return (data+('A'-10));
+}
+
+int hex_to_int(char *str, int len) {
+    int num = 0;
+    char c;
+
+    for (int i = 0; i < len; i++) {
+        c = str[i];
+        if (c >= '0' && c <= '9') {
+            num = num * 16 + (c - '0');
+        } else if (c >= 'A' && c <= 'F') {
+            num = num * 16 + (c - 'A' + 10);
+        } else {
+            break; 
+        }
+    }
+
+    return num;
+}
+
+

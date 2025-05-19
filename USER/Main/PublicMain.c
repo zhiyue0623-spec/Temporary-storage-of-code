@@ -19,7 +19,6 @@ const u16 FilterMax[]       = {1, 2, 4,  8,   16,   32};                        
 static SYS_STO_HandleTypeDef 				sys_sto;
 
 
-
 void Restart_init(void)
 {
 	#if EEPROM_EN
@@ -37,6 +36,9 @@ void Restart_init(void)
 	delay_ms(10);
 	#endif
 }
+
+
+
 
 
 /*…Ë÷√–Ú¡–∫≈*/

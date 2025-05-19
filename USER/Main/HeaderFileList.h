@@ -35,6 +35,9 @@
 #include "../User/Compute/UnitConverterDefine.h"
 #include "../User/Main/PublicMain.h"
 #include "../User/Main/reg.h"
+#include "../User/Main/wireless.h"
+#include "../User/Main/autosend.h"
+#include "../User/Main/Lorawan.h"
 //#include "../User/Main/store.h"
 /* MCU Driver Define -------------------------------------------------------------*/
 #include "../User/Utility/user_math.h"
@@ -52,9 +55,10 @@
 //---------------------------------------------------------------------------------
 #ifdef DP2502_AM34101
 
+#include "../User/Product/DP2502_AM34100/DP2502_AM34100_Header.h"
 #include "../User/Product/DP2502_AM34100/DP2502_AM34100.h"
 #include "../User/Product/DP2502_AM34100/DP2502_AM34100_IO.h"
-#include "../User/Product/DP2502_AM34100/DP2502_AM34100_Header.h"
+
 
 #endif
 
@@ -79,6 +83,7 @@
 #include "../User/Drivers/SoftI2C.h"
 #include "../User/Drivers/UserSPI.h"
 #include "../User/Drivers/SlaverI2C.h"
+#include "../User/Drivers/sim_i2c.h"
 
 /* Device Define ---------------------------------------------------------------*/
 #include "../User/Device/AD5420.h"
@@ -94,7 +99,8 @@
 #include "../User/Device/PCF8576.h"
 #include "../User/Device/MCP9808.h"
 #include "../User/Device/24CL256.h"
-#include "../User/Drivers/sim_i2c.h"
+#include "../User/Device/ACC0001.h"
+
 
 /* 通讯协议 Define -------------------------------------------------------------*/
 #include "../User/Protocol/Commprocess.h"

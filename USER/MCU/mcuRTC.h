@@ -13,6 +13,7 @@ void GetRtcWakeUpTimerTarget(u32 WakeUpCounter);
 
 
 extern __TIMER_HandleBitTypeDef RTCTimer;	
+extern Timercount_HandleTypeDef RTCTimercount;
 	
  /* ----------------------------------------------------------------------------- */
 #ifdef __cplusplus

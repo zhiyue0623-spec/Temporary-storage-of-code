@@ -131,11 +131,20 @@ void ModBusCommProcessing(void)
 	}
 }
 
+
 void SensorsCommProcessing(void)
 {
-	if(SensorsInfoCheck())
+	if(sensorcomCtrol.state.ReceivedData)
 	{
-		
+		comCtrol.TxLenth = comCtrol.RxIndex;
+		if(OK == SensorsInfoCheck())
+		{
+			Sensor_Val_set(0,sensorcomCtrol.RxdData);
+			sensorcomCtrol.state.ReceivedData = 0;
+			StartReceivingUserData();
+		}
+		else
+			StartReceivingUserData();
 	}
 }
 
@@ -186,39 +195,12 @@ void StartSendingUserData( void )
   */
 void ReceivedDataProcessing(void)
 {
+	#if MODBUS_EN
 	ModBusCommProcessing();
+	#endif
 	
-	#if 0
-  comCtrol.state.ReceivedData = 0;
-	
-	MBBuf.TxPointer = comCtrol.TxdData;
-	MBBuf.RxPointer = comCtrol.RxdData;
-  MBBuf.RxdLen    = comCtrol.RxIndex;
-  if(ModBusProtocolDetection())
-  {
-    ModBusDataProcessing();
- 		comCtrol.TxLenth = MBBuf.TxdLen;
-  }
-  else if(ATCommandDetection()) {
-    ATCommandProcessing();
-  }
-  else if(OtherProtocolDetection()) {
-		OtherProtocolProcessing();
-	}
-  else {
-		comCtrol.TxLenth = 0;
-		#if(ENABLE_UART_DEBUG)
-    comCtrol.TxLenth = comCtrol.RxIndex;
-		strncpy((char *)comCtrol.TxdData, (char *)comCtrol.RxdData, comCtrol.TxLenth);
-		#endif
-	}
-	
-  //strncpy( (char *)MBBuf.TxPointer, (char *)MBBuf.RxPointer, comCtrol.TxLenth);
-	if(comCtrol.TxLenth < 2) StartReceivingUserData();
-  else 	                   StartSendingUserData();
-
-  //systemProcessing &= ~COM_HANDLE;
-	
+	#if UART3_EN
+	SensorsCommProcessing();
 	#endif
 }
 

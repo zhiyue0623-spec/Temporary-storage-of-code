@@ -10,8 +10,8 @@ static COMM_REG_STO_HandleTypeDef comm_reg_sto = {0};
 void COMM_REG_regmap_default(COMM_REG_STO_HandleTypeDef *tmp_comm_reg_sto)
 {
 	u32 reg_map_index = 0;
-                                                                              //0
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_COMM_ADDR;                //1
+																																									//0
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TA;                				//1
 	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_COMM_BPS;                 //2
 	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_INST_FLOW_H;              //3
 	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_INST_FLOW_L;              //4
@@ -103,6 +103,18 @@ STAFeedback COMM_REG_data_get(u16 addr, u16 *pdata, u8 size)
 				case COMM_REG_SERIES_4 				: SYS_serirs_get(6, pdata, 1);  break;
 				case COMM_REG_SERIES_5 				: SYS_serirs_get(8, pdata, 1);  break;
 				case COMM_REG_SERIES_6 				: SYS_serirs_get(10, pdata, 1); break;
+				
+				case COMM_REG_IAQI_VAL				: *pdata = SensorModule.IAQI_VAL; break;
+				case COMM_REG_TEMP_VAL				: *pdata = SensorModule.TEMP_VAL; break;
+				case COMM_REG_HUMI_VAL				: *pdata = SensorModule.HUMI_VAL; break;
+				case COMM_REG_PM1p0_VAL				: *pdata = SensorModule.PM1p0_VAL; break;
+				case COMM_REG_PM2p5_VAL				: *pdata = SensorModule.PM2p5_VAL; break;
+				case COMM_REG_PM10_VAL				: *pdata = SensorModule.PM10_VAL; break;
+				case COMM_REG_CO2_VAL					: *pdata = SensorModule.CO2_VAL; break;
+				case COMM_REG_CH20_VAL				: *pdata = SensorModule.CH2O_VAL; break;
+				case COMM_REG_TVOC_VAL				: *pdata = SensorModule.TVOC_VAL; break;
+				
+				
 //				case COMM_REG_ALM_INFO_1      : *pdata = COMM_REG_DATA_NULL; break;
 //				case COMM_REG_ALM_INFO_2      : ALARM_inf_get(pdata); break;
 //				case COMM_REG_ALM_INFO_3      : *pdata = COMM_REG_DATA_NULL; break;
@@ -160,8 +172,8 @@ STAFeedback COMM_REG_data_get(u16 addr, u16 *pdata, u8 size)
 #if I2CS_EN
 				case COMM_REG_I2C_ADDR            		: COMM_I2C_addr_get(pdata); break;
 #endif
-//				case COMM_REG_TIMED_REG_ADDR				 : AUTOSEND_start_reg_get(pdata); break;
-//				case COMM_REG_TIMED_REG_LEN          : AUTOSEND_reg_len_get(pdata); break;
+				case COMM_REG_TIMED_REG_ADDR				 : AUTOSEND_start_reg_get(pdata); break;
+				case COMM_REG_TIMED_REG_LEN          : AUTOSEND_reg_len_get(pdata); break;
 //				case COMM_REG_TIMED_TIME             : AUTOSEND_time_get(pdata); break;
 //				case COMM_REG_LORA_ADDR							 : *pdata = COMM_REG_DATA_NULL; break;
 //				case COMM_REG_LORA_NET_ID            : *pdata = COMM_REG_DATA_NULL; break;
@@ -303,8 +315,8 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
 #if I2CS_EN
 				case COMM_REG_I2C_ADDR            		: error_num += COMM_I2C_addr_set(pdata); break;
 #endif	
-//				case COMM_REG_TIMED_REG_ADDR				 : error_num += AUTOSEND_start_reg_set(pdata); break;
-//				case COMM_REG_TIMED_REG_LEN          : error_num += AUTOSEND_reg_len_set(pdata); break;
+				case COMM_REG_TIMED_REG_ADDR				 : error_num += AUTOSEND_start_reg_set(pdata); break;
+				case COMM_REG_TIMED_REG_LEN          : error_num += AUTOSEND_reg_len_set(pdata); break;
 //				case COMM_REG_TIMED_TIME             : error_num += AUTOSEND_time_set(pdata); break;
 //				case COMM_REG_LORA_ADDR							 : break;
 //				case COMM_REG_LORA_NET_ID            : break;
@@ -325,7 +337,9 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
 //                                            error_num += CORRECT_dcof_default_set(pdata);
 //                                            break;
 //				case COMM_REG_BOTTOM_FLOW_RST				: break;
-//				case COMM_REG_SWITCH_CTRL    				: error_num += AUTOSEND_flag_set(pdata); break;
+				case COMM_REG_SWITCH_CTRL    				: error_num += AUTOSEND_flag_set(pdata); 
+																							//error_num += VALVE_data_set(pdata); //∑ß√≈øÿ÷∆
+																							break;
 //				case COMM_REG_WRITE_ENABLE					: comm_reg_cul.write_enable_key.Word = *pdata; 
 //																							comm_reg_cul.write_key_time = COMM_REG_WIRTE_KEY_TIME/125; break;
 
@@ -467,9 +481,9 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
 //				case COMM_REG_DCOEF_VALUE19          : CORRECT_dcoef_value_set(18, pdata, 1); break;
 //				case COMM_REG_DCOEF_VALUE20          : CORRECT_dcoef_value_set(19, pdata, 1); break;
 //
-//        case COMM_REGC_WIRELESS_CMD          :  if(i == 0){
-//                                                LORAWAN_cmd_set(pdata, size); return 0;
-//                                              }
+        case COMM_REGC_WIRELESS_CMD          :  if(i == 0){
+                                                WIRELESS_cmd_set(pdata, size); return 0;
+                                              }
 //
 //
 				case COMM_REGC_SERIES_1            : tmp_buf16[0] = *pdata; break;
@@ -640,7 +654,7 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
 
 
 //				case COMM_REGC_AMP_COMP				  	:APP_FUNC_AMP_COMP_set(pdata); break;
-				
+
 		
 				default:
 					;

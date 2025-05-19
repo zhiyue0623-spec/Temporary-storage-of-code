@@ -3,8 +3,9 @@
 
 /* 定义串口1映射功能 -----------------------------------------------------------*/
 #define  comCtrol                        UartComm
-#define  ReceivesUserData()              StartDMAForUartRxdData(&huart4)
-#define  SendsUserData()                 StartDMAForUartTxdData(&huart1)
+#define  sensorcomCtrol                  UartComm
+#define  ReceivesUserData()              StartDMAForUartRxdData(&huart3)
+#define  SendsUserData()                 StartDMAForUartTxdData(&huart3)
 #define  UartLowPowerMode()              Uart1LowPowerMode()
 
 

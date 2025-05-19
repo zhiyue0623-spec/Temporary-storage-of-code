@@ -20,6 +20,7 @@ void Restart_init(void);
 STAFeedback SYS_serirs_set(u8 addr, u16 *pdata, u8 size);
 void SYS_serirs_get(u8 addr, u16 *pdata, u8 size);
 void SYS_serirs_init(void);
+
 /* ----------------------------------------------------------------------------------------------------*/
 /* Ö÷¶¨Ê±Æ÷ ----------------------------------------------------------------*/ 
 #define startMainTimer(time)                        StartRtcTimer(time)    

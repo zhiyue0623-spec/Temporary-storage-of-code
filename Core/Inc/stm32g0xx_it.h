@@ -58,6 +58,8 @@ void DMA1_Ch4_7_DMAMUX1_OVR_IRQHandler(void);
 void TIM6_IRQHandler(void);
 void I2C1_IRQHandler(void);
 void USART1_IRQHandler(void);
+void USART2_IRQHandler(void);
+void USART3_4_IRQHandler(void);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */

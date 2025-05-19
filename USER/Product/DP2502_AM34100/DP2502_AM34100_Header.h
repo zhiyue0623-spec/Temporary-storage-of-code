@@ -66,8 +66,7 @@
 
 //******************************************************************************
 // 硬件功能定义
-#define ENABLE_USE_UART               	1
-#define ENABLE_USE_UART1              	1
+
 
 #define SAMPLE_LOOP_MAX									16
 #define SAMPLE_LOOP_SHIELD							0x0f

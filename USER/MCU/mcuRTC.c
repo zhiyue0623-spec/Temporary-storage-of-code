@@ -16,7 +16,7 @@
 #include "../User/MCU/mcuRTC.h"
 
 __TIMER_HandleBitTypeDef RTCTimer;
-
+Timercount_HandleTypeDef RTCTimercount;
 
 /* Function ------------------------------------------------------------------*/
 /**
@@ -90,5 +90,11 @@ void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
 {
    RTCTimer.TimedEnd = 1;
 	 RTCTimer.Flag = 1;
+	 if(RTCTimercount.number == 0xFFFFFFFF)RTCTimercount.number=0;
+	 RTCTimercount.number++;
 }
+
+
+
+
 	

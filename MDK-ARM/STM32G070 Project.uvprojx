@@ -1317,6 +1317,11 @@
               <FileType>1</FileType>
               <FilePath>..\USER\Device\RA_08H.c</FilePath>
             </File>
+            <File>
+              <FileName>ACC0001.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\USER\Device\ACC0001.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1366,6 +1371,21 @@
               <FileName>reg.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\USER\Main\reg.c</FilePath>
+            </File>
+            <File>
+              <FileName>wireless.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\USER\Main\wireless.c</FilePath>
+            </File>
+            <File>
+              <FileName>autosend.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\USER\Main\autosend.c</FilePath>
+            </File>
+            <File>
+              <FileName>Lorawan.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\USER\Main\Lorawan.c</FilePath>
             </File>
           </Files>
         </Group>
