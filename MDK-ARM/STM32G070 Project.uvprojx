@@ -315,7 +315,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>0</Optim>
+            <Optim>4</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -1386,6 +1386,11 @@
               <FileName>Lorawan.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\USER\Main\Lorawan.c</FilePath>
+            </File>
+            <File>
+              <FileName>store.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\USER\Main\store.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -17,7 +17,7 @@
 #define COMM_REG_CO2_VAL 					   						(u16)0X0064
 #define COMM_REG_CH20_VAL 					   					(u16)0X0065
 #define COMM_REG_TVOC_VAL 					   					(u16)0X0066
- 
+#define Sensor_length 													9
  
  
  

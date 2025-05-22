@@ -226,8 +226,8 @@ typedef union
 
 //
 typedef enum{
-	OK				=	1,
-	FALSE			=	0,
+	OK				=	0,
+	FALSE			=	1,
 }STAFeedback;
 
 

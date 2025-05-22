@@ -25,13 +25,13 @@ static STO_STATUS_TypeDef sto_status = {0};
 /* --------------------------- 驱动代码 ------------------------------------*/
 u8 STO_data_write(u16 start_address, u8 *pBuffer, u16 size)
 {
-	//if(MB85RS_data_write(start_address, pBuffer, size))
+	if(EEPROM_MultiWriteByte(start_address, pBuffer, size))
 		return STO_ERROR_WRITE;
 	return STO_ERROR_OK;
 }
 void STO_data_read(u16 start_address, u8 *pBuffer, u16 size)
 {
-	//MB85RS_data_read(start_address, pBuffer, size);
+	EEPROM_MultiReadByte(start_address, pBuffer, size);
 }
 /* --------------------------- 用户代码 ------------------------------------*/
 

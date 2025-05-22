@@ -38,7 +38,7 @@
 #include "../User/Main/wireless.h"
 #include "../User/Main/autosend.h"
 #include "../User/Main/Lorawan.h"
-//#include "../User/Main/store.h"
+#include "../User/Main/store.h"
 /* MCU Driver Define -------------------------------------------------------------*/
 #include "../User/Utility/user_math.h"
 

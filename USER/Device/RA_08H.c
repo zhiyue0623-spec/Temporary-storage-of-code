@@ -31,7 +31,7 @@ u8 E78_DRIVE_data_send(UART_HandleTypeDef *huart, u8 *pData, u8 Size, u32 Timeou
   char tmp_tx_buf[128];
   u8 tmp_data_h, tmp_data_l;
   u8 tmp_index = 0;
-  u8 i;
+  u8 i,sta;
   tmp_index = sprintf(tmp_tx_buf, "AT+DTRX=0,1,%d,", Size);
   for(i = 0; i<Size; i++){
     tmp_data_h = hextoa(*pData>>4);
@@ -45,7 +45,8 @@ u8 E78_DRIVE_data_send(UART_HandleTypeDef *huart, u8 *pData, u8 Size, u32 Timeou
   tmp_tx_buf[tmp_index++] = 0x0D;//»Ø³µ
   tmp_tx_buf[tmp_index++] = 0x0A;//»»ÐÐ
   
-  return HAL_UART_Transmit(huart, (u8*)tmp_tx_buf, tmp_index,Timeout);
+  sta = HAL_UART_Transmit(huart, (u8*)tmp_tx_buf, tmp_index,Timeout);
+	return sta;
 }
 
 u8 E78_DRIVE_join(UART_HandleTypeDef *huart, u32 Timeout)

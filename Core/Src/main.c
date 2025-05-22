@@ -101,7 +101,7 @@ int main(void)
   MX_TIM7_Init();
   MX_ADC1_Init();
   MX_TIM15_Init();
-  MX_IWDG_Init();
+  //MX_IWDG_Init();
   MX_USART4_UART_Init();
   MX_USART3_UART_Init();
   MX_USART2_UART_Init();

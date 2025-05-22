@@ -50,8 +50,8 @@ STAFeedback SYS_serirs_set(u8 addr, u16 *pdata, u8 size)
 		sys_sto.serirs[addr + i*2 + 1] = SPLIT_16_TO_8(pdata, SPLIT_B2L);
 		pdata++;
 	}
-//	if(STO_data_save(STO_DATA_SYS_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SIZE))
-//		return FALSE;
+	if(STO_ERROR_OK != STO_data_save(STO_DATA_SYS_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SIZE))
+		return FALSE;
 	return OK;
 }
 /*∂¡»°–Ú¡–∫≈*/
@@ -70,6 +70,7 @@ void SYS_serirs_init(void)
 	for(u16 i = 0; i < SYS_SERIRS_SIZE; i++){
 		sys_sto.serirs[i] = '*';
 	}
+	STO_data_save(STO_DATA_SYS_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SIZE);
 }
 
 

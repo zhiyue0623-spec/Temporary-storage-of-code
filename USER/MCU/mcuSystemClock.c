@@ -15,7 +15,7 @@
 #include "../User/Main/HeaderFileList.h"
 #include "../User/MCU/mcuSystemClock.h"
 
-__CLKType_HandleTypeDef clocktype = { .rtcclk = RTCCLK_1000MS,
+__CLKType_HandleTypeDef clocktype = { .rtcclk = RTCCLK_500MS,
 																			.sysclk = SYSCLK_32M,
 																			#if SPI1_EN
 																			.spiclk = SPICLK_4M

@@ -20,26 +20,26 @@
 #endif
 
 /* 宏定义 ----------------------------------------------------------------*/
-#define STO_DATA_PAGE 				1
-#define STO_DATA_BUFF_SIZE 		(STO_DATA_PAGE*FLASH_PAGE_SIZE)
-#define STO_DATA_END 					0x08020000
-#define STO_DATA_PAGE_ADDR 		(STO_DATA_END - STO_DATA_BUFF_SIZE)
+//#define STO_DATA_PAGE 				1
+//#define STO_DATA_BUFF_SIZE 		(STO_DATA_PAGE*FLASH_PAGE_SIZE)
+//#define STO_DATA_END 					0x08020000
+//#define STO_DATA_PAGE_ADDR 		(STO_DATA_END - STO_DATA_BUFF_SIZE)
 
-#define BL_DATA_PAGE 				8
-#define BL_DATA_SIZE 				(BL_DATA_PAGE*FLASH_PAGE_SIZE)
-#define BL_DATA_END 				(BL_DATA_PAGE_ADDR + BL_DATA_SIZE)
-#define BL_DATA_PAGE_ADDR 	FLASH_BASE
+//#define BL_DATA_PAGE 				8
+//#define BL_DATA_SIZE 				(BL_DATA_PAGE*FLASH_PAGE_SIZE)
+//#define BL_DATA_END 				(BL_DATA_PAGE_ADDR + BL_DATA_SIZE)
+//#define BL_DATA_PAGE_ADDR 	FLASH_BASE
 
-#define APP_DATA_PAGE 			(FLASH_PAGE_MAX - BL_DATA_PAGE - STO_DATA_PAGE)
-#define APP_DATA_SIZE 			(APP_DATA_PAGE*FLASH_PAGE_SIZE)
-#define APP_DATA_END 				(APP_DATA_PAGE_ADDR + BL_DATA_SIZE)
-#define APP_DATA_PAGE_ADDR 	BL_DATA_END
+//#define APP_DATA_PAGE 			(FLASH_PAGE_MAX - BL_DATA_PAGE - STO_DATA_PAGE)
+//#define APP_DATA_SIZE 			(APP_DATA_PAGE*FLASH_PAGE_SIZE)
+//#define APP_DATA_END 				(APP_DATA_PAGE_ADDR + BL_DATA_SIZE)
+//#define APP_DATA_PAGE_ADDR 	BL_DATA_END
 
-#define STORE_DATA_PAGE_ADDR (STO_DATA_PAGE_ADDR)
+//#define STORE_DATA_PAGE_ADDR (STO_DATA_PAGE_ADDR)
 
-#define APP_DATA_MAXBYTE                APP_DATA_SIZE     
-#define APP_DATA_WIDTH                  128                                             //固定宽度64字节
-#define APP_DATA_DEPTH                  APP_DATA_MAXBYTE/APP_DATA_WIDTH   
+//#define APP_DATA_MAXBYTE                APP_DATA_SIZE     
+//#define APP_DATA_WIDTH                  128                                             //固定宽度64字节
+//#define APP_DATA_DEPTH                  APP_DATA_MAXBYTE/APP_DATA_WIDTH   
 
 
 #define STO_DATA_HEAD 							0XA6
@@ -47,27 +47,16 @@
 #define STO_DATA_ADDR_BASE      8
 #define STO_DATA_NULL  					0x00
 
-//typedef struct
-//{
-//	u8 sto_head;
-//	SYS_STO_HandleTypeDef sto_sys;
-//	SENSOR_STO_HandleTypeDef sto_sensor;
-//	COMM_I2C_STO_HandleTypeDef sto_comm_i2c;
-//	COMM_UART_STO_HandleTypeDef sto_comm_uart;
-//	COMM_REG_STO_HandleTypeDef sto_comm_reg;
-//	APP_FUNC_STO_HandleTypeDef sto_app_func;
-//	FLOW_STO_HandleTypeDef sto_flow;
-//	ALARM_STO_HandleTypeDef sto_alarm;
-//	ANALOG_STO_HandleTypeDef sto_analog;
-//	u16 sto_wave_freq;
-//	KEY_STO_HandleTypeDef sto_key;
-//	PLUSE_STO_HandleTypeDef sto_pluse;
-//} STO_HandleTypeDef;
+typedef struct
+{
+	u8 sto_head;
+	SYS_STO_HandleTypeDef sto_sys;
+} STO_HandleTypeDef;
 
-//#define STO_DATA_HEAD_ADDR      		offsetof(STO_HandleTypeDef, sto_head)
-//#define STO_DATA_HEAD_SIZE  				(sizeof(u8))
-//#define STO_DATA_SYS_ADDR      			offsetof(STO_HandleTypeDef, sto_sys)
-//#define STO_DATA_SYS_SIZE  					(sizeof(SYS_STO_HandleTypeDef))
+#define STO_DATA_HEAD_ADDR      		offsetof(STO_HandleTypeDef, sto_head)
+#define STO_DATA_HEAD_SIZE  				(sizeof(u8))
+#define STO_DATA_SYS_ADDR      			offsetof(STO_HandleTypeDef, sto_sys)
+#define STO_DATA_SYS_SIZE  					(sizeof(SYS_STO_HandleTypeDef))
 //#define STO_DATA_SENSOR_ADDR  			offsetof(STO_HandleTypeDef, sto_sensor)
 //#define STO_DATA_SENSOR_SIZE  			(sizeof(SENSOR_STO_HandleTypeDef))
 //#define STO_DATA_COMM_I2C_ADDR      offsetof(STO_HandleTypeDef, sto_comm_i2c)
@@ -90,7 +79,7 @@
 //#define STO_DATA_KEY_SIZE  					(sizeof(KEY_STO_HandleTypeDef))
 //#define STO_DATA_PLUSE_ADDR      		offsetof(STO_HandleTypeDef, sto_pluse)
 //#define STO_DATA_PLUSE_SIZE  				(sizeof(PLUSE_STO_HandleTypeDef))
-//#define STO_DATA_SIZE 							(sizeof(STO_HandleTypeDef))
+#define STO_DATA_SIZE 							(sizeof(STO_HandleTypeDef))
 
 #define STO_ERROR_OK     			  0
 #define STO_ERROR_ERASE    			1

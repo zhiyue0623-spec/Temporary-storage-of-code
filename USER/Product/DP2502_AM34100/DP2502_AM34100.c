@@ -26,6 +26,8 @@ void SystemHardWareInit(void)
 	ReceivesUserData();
 	LORAWAN_reset();
 	MBReg[INX_081] = 1;//设备地址
+	SensorInit();
+	AUTOSEND_Init();
 	SYS_serirs_init();
 	
 	StartRtcWakeUpTimer(clocktype.rtcclk);//设置rtc周期唤醒
