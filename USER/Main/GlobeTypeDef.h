@@ -44,7 +44,7 @@
 #define EEPROM_EN								0
 #define RS485_EN								0
 #define I2CS_EN									1
-#define UART3_EN        				1
+#define UART4_EN        				1
 #define ENABLE_WIRELESS					1
 #define ENABLE_LORAWAN					1
 

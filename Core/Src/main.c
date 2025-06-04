@@ -104,7 +104,6 @@ int main(void)
   //MX_IWDG_Init();
   MX_USART4_UART_Init();
   MX_USART3_UART_Init();
-  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 	__HAL_DBGMCU_FREEZE_WWDG();     
 	SystemHardWareInit();

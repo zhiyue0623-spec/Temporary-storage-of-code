@@ -29,13 +29,12 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
      Uart1Comm.state.CommError = 1;	
   }  
 #endif
-#if(UART3_EN)
-  if(huart->Instance == USART3)
+#if(UART4_EN)
+  if(huart->Instance == USART4)
   {
-     __HAL_UART_CLEAR_FLAG(&huart3, UART_CLEAR_OREF | UART_CLEAR_NEF | UART_CLEAR_PEF | UART_CLEAR_FEF);
-     __HAL_UART_CLEAR_IDLEFLAG(&huart3);
-		 //HAL_UART_DMAStop((UART_HandleTypeDef *)&huart3);
-     StartDMAForUartRxdData(&huart3);
+     __HAL_UART_CLEAR_FLAG(&huart4, UART_CLEAR_OREF | UART_CLEAR_NEF | UART_CLEAR_PEF | UART_CLEAR_FEF);
+     __HAL_UART_CLEAR_IDLEFLAG(&huart4);
+     StartDMAForUartRxdData(&huart4);
      UartComm.state.CommError = 1;	
   }  
 #endif
@@ -55,8 +54,8 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 		StartReceivingUserData();
 	}
 #endif
-#if(UART3_EN)
-		if(huart->Instance == USART3) 
+#if(UART4_EN)
+		if(huart->Instance == USART4) 
 	{
 		UartComm.state.SendedData = 1;
 		UartComm.state.SendingData = 0;

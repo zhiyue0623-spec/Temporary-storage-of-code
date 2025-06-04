@@ -67,7 +67,6 @@ extern DMA_HandleTypeDef hdma_usart3_tx;
 extern DMA_HandleTypeDef hdma_usart4_rx;
 extern DMA_HandleTypeDef hdma_usart4_tx;
 extern UART_HandleTypeDef huart1;
-extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
 extern UART_HandleTypeDef huart4;
 /* USER CODE BEGIN EV */
@@ -266,28 +265,6 @@ void USART1_IRQHandler(void)
   /* USER CODE BEGIN USART1_IRQn 1 */
 
   /* USER CODE END USART1_IRQn 1 */
-}
-
-/**
-  * @brief This function handles USART2 global interrupt / USART2 wake-up interrupt through EXTI line 26.
-  */
-void USART2_IRQHandler(void)
-{
-  /* USER CODE BEGIN USART2_IRQn 0 */
-//	if(__HAL_UART_GET_IT(&huart2, UART_IT_RTO) != RESET){
-//		__HAL_UART_CLEAR_IT(&huart2, UART_CLEAR_RTOF);
-//    HAL_UARTEx_RTOCallback(&huart2);
-//	}
-//	if(__HAL_UART_GET_FLAG(&huart2,UART_FLAG_IDLE) != RESET)
-//	{
-//		__HAL_UART_CLEAR_IDLEFLAG(&huart2);	
-//		UartIdle_IRQHandler(&huart2);
-//	}
-  /* USER CODE END USART2_IRQn 0 */
-  HAL_UART_IRQHandler(&huart2);
-  /* USER CODE BEGIN USART2_IRQn 1 */
-
-  /* USER CODE END USART2_IRQn 1 */
 }
 
 /**

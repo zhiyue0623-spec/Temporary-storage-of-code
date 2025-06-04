@@ -6,7 +6,7 @@
 #endif
 
 #define SYS_SERIRS_SIZE 				12	 			//序列号长度
-#define SYS_VERSION	  					0x1001		//版本信息
+#define SYS_VERSION	  					0x1002		//版本信息
 
 extern const u16 Timing[];           // 系统主定时
 extern const u16 FilterMax[];                        // for 系统主定时

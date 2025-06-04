@@ -199,7 +199,7 @@ void ReceivedDataProcessing(void)
 	ModBusCommProcessing();
 	#endif
 	
-	#if UART3_EN
+	#if UART4_EN
 	SensorsCommProcessing();
 	#endif
 }

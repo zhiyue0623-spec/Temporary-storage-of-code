@@ -4,8 +4,8 @@
 /* 定义串口1映射功能 -----------------------------------------------------------*/
 #define  comCtrol                        UartComm
 #define  sensorcomCtrol                  UartComm
-#define  ReceivesUserData()              StartDMAForUartRxdData(&huart3)
-#define  SendsUserData()                 StartDMAForUartTxdData(&huart3)
+#define  ReceivesUserData()              StartDMAForUartRxdData(&huart4)
+#define  SendsUserData()                 StartDMAForUartTxdData(&huart4)
 #define  UartLowPowerMode()              Uart1LowPowerMode()
 
 
@@ -35,8 +35,8 @@
 #define DISABLE_RXD()                 HAL_GPIO_WritePin(RS485_GPIO_Port, RXD_EN_Pin, GPIO_PIN_SET)	
 
 /* I2C IO口定义 ----------------------------------------------------------------*/
-#define I2C_SCL													GPIO_PIN_12
-#define I2C_SDA													GPIO_PIN_11
+#define I2C_SCL													GPIO_PIN_13
+#define I2C_SDA													GPIO_PIN_14
 #define I2C_GPIO												GPIOB
 
 #define SDA_IN()                     		{I2C_GPIO->MODER&=~(3<<(11*2)); I2C_GPIO->MODER|=0<<11*2;}      //PA12输入模式
@@ -47,7 +47,7 @@
 
 
 // for eeprom
-#define EEPROM_WP_Pin                   GPIO_PIN_10
+#define EEPROM_WP_Pin                   GPIO_PIN_15
 #define EEPROM_WP_GPIO_Port             GPIOB
 
 

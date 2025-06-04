@@ -3,7 +3,7 @@
 
 
 #define WIRELESS_RX_BUF_SIZE		256
-#define WIRELESS_UART 				huart2
+#define WIRELESS_UART 				huart1
 #define WIRELESS_TIMEOUT 			1000
 #define WIRELESS_MIN_SIZE					3
 

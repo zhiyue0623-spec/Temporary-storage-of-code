@@ -88,8 +88,7 @@ void StartDMAForUartRxdData(UART_HandleTypeDef *huartx)
 {
 	UartComm.RxIndex = 0;
 	UartComm.state.ReceivedData = 0;
-	//__HAL_DMA_DISABLE_IT(&hdma_usart3_rx,DMA_IT_HT);
-	__HAL_UART_CLEAR_IDLEFLAG(&huart3);	
+	__HAL_UART_CLEAR_IDLEFLAG(&huart4);	
 	__HAL_UART_ENABLE_IT(huartx, UART_IT_IDLE);
 	HAL_UART_Receive_DMA(huartx,UartComm.RxdData,RXD_MAX_DATA);
 }
