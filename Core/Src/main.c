@@ -72,7 +72,8 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+SCB->VTOR = APP_DATA_PAGE_ADDR;
+	//SCB->VTOR = 0x08004000;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -101,11 +102,11 @@ int main(void)
   MX_TIM7_Init();
   MX_ADC1_Init();
   MX_TIM15_Init();
-  //MX_IWDG_Init();
+  MX_IWDG_Init();
   MX_USART4_UART_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-	__HAL_DBGMCU_FREEZE_WWDG();     
+	__HAL_DBGMCU_FREEZE_IWDG();     
 	SystemHardWareInit();
 	
   /* USER CODE END 2 */

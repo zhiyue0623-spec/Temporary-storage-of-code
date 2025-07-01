@@ -60,8 +60,8 @@ u8 AUTOSEND_time_set(u16 *pdata)
 	autosend_sto.time = tmp_data16;
   autosend_cul.time_count = 0;
 	RTCTimercount.number = 0;
-//	if(STO_data_save(STO_DATA_AUTOSEND_TIME_ADDR, (u8 *)&autosend_sto.time, STO_DATA_AUTOSEND_TIME_SIZE))
-//		return 1;
+	if(STO_data_save(STO_DATA_AUTOSEND_TIME_ADDR, (u8 *)&autosend_sto.time, STO_DATA_AUTOSEND_TIME_SIZE))
+		return 1;
 	return 0;
 }
 void AUTOSEND_reg_len_get(u16 *pdata)
@@ -103,9 +103,10 @@ void AUTOSEND_Processing(void)
 
 void AUTOSEND_Init(void)
 {
-	autosend_sto.start_reg = COMM_REG_IAQI_VAL;
+	STO_data_get(STO_DATA_AUTOSEND_TIME_ADDR, (u8*)&autosend_sto.time, STO_DATA_AUTOSEND_TIME_SIZE);
+	autosend_sto.start_reg = 0x0004;//上位机起始地址
 	autosend_sto.reg_len = Sensor_length;
-	autosend_sto.time = 5;//初始化5min自动发送一次
+	if(autosend_sto.time == 0xFFFF)autosend_sto.time = 5;//初始化5min自动发送一次
 	autosend_sto.flag.bit.lorawan = 1;
 }
 

@@ -16,7 +16,7 @@
 
 
 #define ENABLE_USE_UART         1
-#define ENABLE_IWDG							0
+#define ENABLE_IWDG							1
 
 #if (ENABLE_IWDG)
 #define DOG_FEED()							HAL_IWDG_Refresh(&hiwdg);

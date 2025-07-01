@@ -17,7 +17,7 @@ const u16 FilterMax[]       = {1, 2, 4,  8,   16,   32};                        
                   // filter depth
 
 static SYS_STO_HandleTypeDef 				sys_sto;
-
+static APP_STO_HandleTypeDef 				app_sto;
 
 void Restart_init(void)
 {
@@ -50,7 +50,7 @@ STAFeedback SYS_serirs_set(u8 addr, u16 *pdata, u8 size)
 		sys_sto.serirs[addr + i*2 + 1] = SPLIT_16_TO_8(pdata, SPLIT_B2L);
 		pdata++;
 	}
-	if(STO_ERROR_OK != STO_data_save(STO_DATA_SYS_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SIZE))
+	if(STO_ERROR_OK != STO_data_save(STO_DATA_SYS_SN_ADDR, (u8 *)&sys_sto.serirs, STO_DATA_SYS_SN_SIZE))
 		return FALSE;
 	return OK;
 }
@@ -67,10 +67,53 @@ void SYS_serirs_get(u8 addr, u16 *pdata, u8 size)
 
 void SYS_serirs_init(void)
 {
-	for(u16 i = 0; i < SYS_SERIRS_SIZE; i++){
+	STO_data_get(STO_DATA_SYS_SN_ADDR,(u8 *)&sys_sto.serirs,STO_DATA_SYS_SN_SIZE);
+	delay_ms(10);
+	if(sys_sto.serirs[0] == 0xFF && sys_sto.serirs[5] == 0xFF && sys_sto.serirs[11] == 0xFF)
+	{
+		for(u16 i = 0; i < SYS_SERIRS_SIZE; i++){
 		sys_sto.serirs[i] = '*';
+		}
+		STO_data_save(STO_DATA_SYS_SN_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SN_SIZE);
+		delay_ms(10);
 	}
-	STO_data_save(STO_DATA_SYS_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SIZE);
+}
+
+u8 SYS_app_status_set(u16 *pdata)
+{
+	if(COMM_REG_WIRTE_KEY == *pdata)
+	{
+		app_sto.modbus_addr = comm_i2c_sto.addr;
+		app_sto.status = COMM_REG_INSID_PASSWARD + 0x11111111;
+    if(FLASH_page_erase(STORE_DATA_PAGE_ADDR, 1))
+			return STO_ERROR_ERASE;    
+		FLASH_data_write(STORE_DATA_PAGE_ADDR, (u64*)&app_sto, 3);
+    NVIC_SystemReset();
+	}
+	else if((COMM_REG_WIRTE_KEY + 0x1111) == *pdata)
+	{
+		app_sto.modbus_addr = comm_i2c_sto.addr;
+		app_sto.status = COMM_REG_INSID_PASSWARD;
+    
+    if(FLASH_page_erase(STORE_DATA_PAGE_ADDR, 1))
+			return STO_ERROR_ERASE;    
+		FLASH_data_write(STORE_DATA_PAGE_ADDR, (u64*)&app_sto, 3);
+	}
+	else
+    return 1;
+	return 0;
+}
+/*读取APP状态*/
+void SYS_app_status_get(u16 *pdata)
+{
+	*pdata = 0x4150;//对应ASCII码的AP
+}
+
+void set_i2c_addr_to_flash(u16 *addr)
+{
+	FLASH_page_erase(0x0801F800, 1000);
+	u64 i2c_addr=*addr;
+	FLASH_data_write(0x0801F800,&i2c_addr,1);
 }
 
 

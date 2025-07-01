@@ -39,7 +39,7 @@ const __IO u8 CRC8Table[]={
 };
 
 static COMM_I2C_CUL_HandleTypeDef		comm_i2c_cul = {0};
-static COMM_I2C_STO_HandleTypeDef 	comm_i2c_sto = {0};
+COMM_I2C_STO_HandleTypeDef 	comm_i2c_sto = {0};
 
 __IO u8  CRC8_Table_Word(u16 Data)
 {
@@ -59,9 +59,9 @@ __IO u8  CRC8_Table_Word(u16 Data)
 u8 COMM_I2C_init(void)
 {
 	u16 tmp_data16;
-	comm_i2c_sto.addr = 2;
-//	if(STO_data_init(STO_DATA_COMM_I2C_ADDR, (u8*)&comm_i2c_sto, STO_DATA_COMM_I2C_SIZE))
-//		return 1;
+	STO_data_get(STO_DATA_I2C_ADDR, (u8*)&comm_i2c_sto.addr, STO_DATA_I2C_SIZE);
+	if(comm_i2c_sto.addr == 0xFFFF)comm_i2c_sto.addr=2;
+	delay_ms(10);
 	HAL_I2C_EnableListen_IT(&COMM_I2C);
 	COMM_I2C_reveive_enable();
 	tmp_data16 = comm_i2c_sto.addr;
@@ -117,8 +117,8 @@ STAFeedback COMM_I2C_addr_set(u16 *pdata)
 	COMM_I2C.Init.OwnAddress1 = tmp_addr;
 	
 	comm_i2c_sto.addr = tmp_addr;
-//	if(STO_data_save(STO_DATA_COMM_I2C_ADDR, (u8*)&comm_i2c_sto, STO_DATA_COMM_I2C_SIZE) != STO_ERROR_OK)
-//		return FALSE;
+	if(STO_data_save(STO_DATA_I2C_ADDR, (u8*)&comm_i2c_sto.addr, STO_DATA_I2C_SIZE) != STO_ERROR_OK)
+		return FALSE;
 	HAL_I2C_EnableListen_IT(&COMM_I2C);
 	COMM_I2C_reveive_enable();
 	return OK;

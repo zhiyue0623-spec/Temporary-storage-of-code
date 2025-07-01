@@ -3,7 +3,7 @@
  * Auto generated Run-Time-Environment Configuration File
  *      *** Do not modify ! ***
  *
- * Project: 'STM32G070 Project' 
+ * Project: 'DP2502_AM34101_SW_V1001' 
  * Target:  'STM32G070 Project' 
  */
 

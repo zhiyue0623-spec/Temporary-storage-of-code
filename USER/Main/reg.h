@@ -8,16 +8,16 @@
  #define COMM_REG_INSID_PASSWARD		0X53494152			//SIAR
  #define COMM_REG_INSID_WIRTE_KEY		0X41413535			//AA55
  
-#define COMM_REG_IAQI_VAL 					   					(u16)0X005E
-#define COMM_REG_TEMP_VAL 					   					(u16)0X005F
-#define COMM_REG_HUMI_VAL 					   					(u16)0X0060
-#define COMM_REG_PM1p0_VAL 					   					(u16)0X0061
-#define COMM_REG_PM2p5_VAL 					   					(u16)0X0062
-#define COMM_REG_PM10_VAL					   						(u16)0X0063
-#define COMM_REG_CO2_VAL 					   						(u16)0X0064
-#define COMM_REG_CH20_VAL 					   					(u16)0X0065
-#define COMM_REG_TVOC_VAL 					   					(u16)0X0066
-#define Sensor_length 													9
+//#define COMM_REG_IAQI_VAL 					   					(u16)0X005E
+//#define COMM_REG_TEMP_VAL 					   					(u16)0X005F		0x40
+//#define COMM_REG_HUMI_VAL 					   					(u16)0X0060		0x42
+//#define COMM_REG_PM1p0_VAL 					   					(u16)0X0061
+#define COMM_REG_PM2p5_VAL 					   					(u16)0X0061
+#define COMM_REG_PM10_VAL					   						(u16)0X0062
+//#define COMM_REG_CO2_VAL 					   						(u16)0X0064		0x43
+#define COMM_REG_CH20_VAL 					   					(u16)0X0063
+#define COMM_REG_TVOC_VAL 					   					(u16)0X0064
+#define Sensor_length 													7
  
  
  
@@ -157,6 +157,12 @@
  #define COMM_REGC_CALIB_DATA_BASE 					0xE000
  #define COMM_REGC_WIRELESS_CMD          		0x7FE0  //无线模块指令透传
  #define COMM_REG_END 											0X016C
+  //程序更新寄存器
+ #define COMM_REGA_STATUS                      	 0xDF00      //更新程序状态更改及状态读取
+// #define COMM_REGA_DATA_LEN                    	 0xDF01      //更新程序的数据帧数
+// #define COMM_REGA_DATA_CRC                    	 0xDF02      //更新程序的效验码
+// #define COMM_REGA_DATA_WIDTH                  	 0xDF03      //更新程序数据帧宽度
+// #define COMM_REGA_DATA_CHECK                  	 0xDF04      //更新程序启动校验
  
  //内部寄存器
  #define COMM_REGC_SERIES_1                        0x8000  //序列号

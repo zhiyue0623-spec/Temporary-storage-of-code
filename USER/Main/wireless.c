@@ -87,7 +87,7 @@ u8 WIRELESS_autosend(u16 start_reg, u16 reg_len)
 	for(int i=0; i < tx_data_len; i++)
 	{
 		tmp_tx_buf[2*i+3] = SPLIT_16_TO_8(&rx_buf[i], SPLIT_B2H);
-    tmp_tx_buf[2*i + 1+3] = SPLIT_16_TO_8(&rx_buf[i+1], SPLIT_B2L);
+    tmp_tx_buf[2*i + 1+3] = SPLIT_16_TO_8(&rx_buf[i], SPLIT_B2L);
     //&rx_buf++;
 	}
 	tmp_crc_data.Word = ModBusCRC(tmp_tx_buf, tx_data_len+2);

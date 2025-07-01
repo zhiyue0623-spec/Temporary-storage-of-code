@@ -34,7 +34,7 @@ typedef struct
  } COMM_I2C_CUL_HandleTypeDef;
  typedef struct
  {
- 	u8 		addr;
+ 	u16 		addr;
 	u8 		reserved1;
 	u16  	reserved2;
  } COMM_I2C_STO_HandleTypeDef;
@@ -56,7 +56,7 @@ void COMM_I2C_reg_save(void);
 u8 COMM_I2C_init(void);
  
 
-
+extern COMM_I2C_STO_HandleTypeDef 	comm_i2c_sto;
 
 
 

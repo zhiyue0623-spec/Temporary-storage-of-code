@@ -9,29 +9,30 @@ static COMM_REG_STO_HandleTypeDef comm_reg_sto = {0};
 
 void COMM_REG_regmap_default(COMM_REG_STO_HandleTypeDef *tmp_comm_reg_sto)
 {
-	u32 reg_map_index = 0;
-																																									//0
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TA;                				//1
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_COMM_BPS;                 //2
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_INST_FLOW_H;              //3
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_INST_FLOW_L;              //4
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ACC_FLOW_INT_H;           //5
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ACC_FLOW_INT_L;           //6
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ACC_FLOW_DEC  ;           //7
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INFO_2;               //8
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_ACC_FLOW_MAX_H;       //9
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_ACC_FLOW_MAX_L  ;     //10
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MAX_H ;     //11
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MAX_L ;     //12
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MIN_H ;     //13
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MIN_L ;     //14
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_MOD_SET         ;     //15
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TIMED_REG_ADDR;           //16
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TIMED_REG_LEN;            //17
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TIMED_TIME;               //18
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_SWITCH_CTRL;              //19
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_PASSWORD_H;               //20
-	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_PASSWORD_L;               //21
+	u32 reg_map_index = 1;
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_I2C_ADDR;									//1£ºI2CµØÖ·
+	reg_map_index = 4;
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_GAS;                			//4£ºÎÂ¶È
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_MH;                 			//5£ºÊª¶È
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_CONC;              				//6£ºCO2
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_PM2p5_VAL;              	//7£ºPM2.5
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_PM10_VAL;           			//8£ºPM10
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TVOC_VAL;           			//9£ºTVOC
+	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_CH20_VAL  ;           		//10£º¼×È©
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INFO_2;               //8
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_ACC_FLOW_MAX_H;       //9
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_ACC_FLOW_MAX_L  ;     //10
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MAX_H ;     //11
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MAX_L ;     //12
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MIN_H ;     //13
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_INST_FLOW_MIN_L ;     //14
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_ALM_MOD_SET         ;     //15
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TIMED_REG_ADDR;           //16
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TIMED_REG_LEN;            //17
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_TIMED_TIME;               //18
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_SWITCH_CTRL;              //19
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_PASSWORD_H;               //20
+//	tmp_comm_reg_sto->reg_map[reg_map_index++] = COMM_REG_PASSWORD_L;               //21
 
 	for(; reg_map_index < 0x30; reg_map_index++){
 		tmp_comm_reg_sto->reg_map[reg_map_index] = COMM_REG_WRITE_ENABLE;
@@ -103,27 +104,27 @@ STAFeedback COMM_REG_data_get(u16 addr, u16 *pdata, u8 size)
 				case COMM_REG_SERIES_5 				: SYS_serirs_get(8, pdata, 1);  break;
 				case COMM_REG_SERIES_6 				: SYS_serirs_get(10, pdata, 1); break;
 				
-				case COMM_REG_IAQI_VAL				:
-					*pdata = SensorModule.IAQI_VAL;
-				break;
-				case COMM_REG_TEMP_VAL				: 
-					*pdata = SensorModule.TEMP_VAL;
-				break;
-				case COMM_REG_HUMI_VAL				: 
-					*pdata = SensorModule.HUMI_VAL; 
-				break;
-				case COMM_REG_PM1p0_VAL				: 
-					*pdata = SensorModule.PM1p0_VAL; 
-				break;
+//				case COMM_REG_IAQI_VAL				:
+//					*pdata = SensorModule.IAQI_VAL;
+//				break;
+//				case COMM_REG_TEMP_VAL				: 
+//					*pdata = SensorModule.TEMP_VAL;
+//				break;
+//				case COMM_REG_HUMI_VAL				: 
+//					*pdata = SensorModule.HUMI_VAL; 
+//				break;
+//				case COMM_REG_PM1p0_VAL				: 
+//					*pdata = SensorModule.PM1p0_VAL; 
+//				break;
 				case COMM_REG_PM2p5_VAL				: 
 					*pdata = SensorModule.PM2p5_VAL; 
 				break;
 				case COMM_REG_PM10_VAL				: 
 					*pdata = SensorModule.PM10_VAL; 
 				break;
-				case COMM_REG_CO2_VAL					: 
-					*pdata = SensorModule.CO2_VAL; 
-				break;
+//				case COMM_REG_CO2_VAL					: 
+//					*pdata = SensorModule.CO2_VAL; 
+//				break;
 				case COMM_REG_CH20_VAL				: 
 					*pdata = SensorModule.CH2O_VAL; 
 				break;
@@ -143,11 +144,11 @@ STAFeedback COMM_REG_data_get(u16 addr, u16 *pdata, u8 size)
 //				case COMM_REG_ACC_FLOW_INT_L  : FLOW_accflow_int_get(pdata, W2L); break;
 //				case COMM_REG_ACC_FLOW_DEC    : FLOW_accflow_dec_get(pdata); break;
 //				case COMM_REG_TA              : SENSOR_temp_a_get(pdata); break;
-//				case COMM_REG_GAS             : SENSOR_temp_m_get(pdata); break;
+				case COMM_REG_GAS             	: *pdata = SensorModule.TEMP_VAL;break;
 				
 //				case COMM_REG_EH              : *pdata = COMM_REG_DATA_NULL; break;
-//				case COMM_REG_MH              : *pdata = COMM_REG_DATA_NULL; break;
-//				case COMM_REG_CONC            : *pdata = COMM_REG_DATA_NULL; break;
+				case COMM_REG_MH              	: *pdata = SensorModule.HUMI_VAL; break;
+				case COMM_REG_CONC            	: *pdata = SensorModule.CO2_VAL; break;
 //				case COMM_REG_INTER_PRESS_H     : HTS1510_data_get(pdata, W2H); break;
 //				case COMM_REG_INTER_PRESS_L     : HTS1510_data_get(pdata, W2L); break;
 //				case COMM_REG_BAT_CAP_1				: *pdata = COMM_REG_DATA_NULL; break;
@@ -192,6 +193,7 @@ STAFeedback COMM_REG_data_get(u16 addr, u16 *pdata, u8 size)
 				case COMM_REG_TIMED_REG_ADDR				 : AUTOSEND_start_reg_get(pdata); break;
 				case COMM_REG_TIMED_REG_LEN          : AUTOSEND_reg_len_get(pdata); break;
 				case COMM_REG_TIMED_TIME             : AUTOSEND_time_get(pdata); break;
+				case COMM_REGA_STATUS					     	 : SYS_app_status_get(pdata); break;
 //				case COMM_REG_LORA_ADDR							 : *pdata = COMM_REG_DATA_NULL; break;
 //				case COMM_REG_LORA_NET_ID            : *pdata = COMM_REG_DATA_NULL; break;
 //				case COMM_REG_LORA_CHANNL            : *pdata = COMM_REG_DATA_NULL; break;
@@ -200,54 +202,54 @@ STAFeedback COMM_REG_data_get(u16 addr, u16 *pdata, u8 size)
 				case COMM_REG_PASSWORD_H             : KEY_password_get(pdata, W2H); break;
 				case COMM_REG_PASSWORD_L             : KEY_password_get(pdata, W2L); break;
 #endif
-				case COMM_REG_MAP_SET_0              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_1              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_2              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_3              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_4              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_5              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_6              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_7              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_8              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_9              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_10             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_11             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_12             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_13             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_14             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_15             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_16             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_17             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_18             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_19             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_20             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_21             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_22             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_23             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_24             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_25             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_26             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_27             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_28             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_29             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_30             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_31             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_32             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_33             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_34             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_35             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_36             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_37             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_38             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_39             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_40             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_41             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_42             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_43             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_44             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_45             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_46             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-				case COMM_REG_MAP_SET_47             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_0              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_1              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_2              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_3              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_4              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_5              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_6              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_7              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_8              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_9              : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_10             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_11             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_12             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_13             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_14             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_15             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_16             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_17             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_18             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_19             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_20             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_21             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_22             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_23             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_24             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_25             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_26             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_27             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_28             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_29             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_30             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_31             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_32             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_33             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_34             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_35             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_36             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_37             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_38             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_39             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_40             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_41             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_42             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_43             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_44             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_45             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_46             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//				case COMM_REG_MAP_SET_47             : COMM_REG_regmap_get(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
 				
 				case COMM_REGC_SERIES_1            : SYS_serirs_get(0, pdata, 1);  break;
 				case COMM_REGC_SERIES_2            : SYS_serirs_get(2, pdata, 1);  break;
@@ -362,54 +364,54 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
 
 
 
-        case COMM_REG_MAP_SET_0              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_1              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_2              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_3              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_4              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_5              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_6              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_7              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_8              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_9              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_10             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_11             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_12             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_13             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_14             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_15             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_16             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_17             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_18             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_19             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_20             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_21             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_22             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_23             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_24             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_25             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_26             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_27             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_28             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_29             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_30             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_31             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_32             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_33             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_34             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_35             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_36             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_37             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_38             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_39             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_40             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_41             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_42             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_43             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_44             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_45             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_46             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
-        case COMM_REG_MAP_SET_47             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_0              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_1              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_2              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_3              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_4              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_5              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_6              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_7              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_8              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_9              : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_10             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_11             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_12             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_13             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_14             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_15             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_16             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_17             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_18             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_19             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_20             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_21             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_22             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_23             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_24             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_25             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_26             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_27             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_28             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_29             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_30             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_31             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_32             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_33             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_34             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_35             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_36             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_37             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_38             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_39             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_40             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_41             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_42             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_43             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_44             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_45             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_46             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
+//        case COMM_REG_MAP_SET_47             : error_num += COMM_REG_regmap_set(tmp_addr - COMM_REG_MAP_SET_0, pdata, 1); break;
 
 
 
@@ -503,6 +505,14 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
                                               }
 //
 //
+				case COMM_REG_SERIES_1 				: tmp_buf16[0] = *pdata; break;//ÒÇ±íºÅ
+				case COMM_REG_SERIES_2 				: tmp_buf16[1] = *pdata; break;
+				case COMM_REG_SERIES_3 				: tmp_buf16[2] = *pdata; break;
+				case COMM_REG_SERIES_4 				: tmp_buf16[3] = *pdata; break;
+				case COMM_REG_SERIES_5 				: tmp_buf16[4] = *pdata; break;
+				case COMM_REG_SERIES_6 				: tmp_buf16[5] = *pdata;																			
+																			error_num += SYS_serirs_set(0, tmp_buf16, 6); break;				
+																							
 				case COMM_REGC_SERIES_1            : tmp_buf16[0] = *pdata; break;
 				case COMM_REGC_SERIES_2            : tmp_buf16[1] = *pdata; break;
 				case COMM_REGC_SERIES_3            : tmp_buf16[2] = *pdata; break;
@@ -537,7 +547,7 @@ STAFeedback COMM_REG_data_set(u16 addr, u16 *pdata, u8 size)
 //				case COMM_REGC_LPRUN_TIME					 : error_num += SYS_lprun_response_time_set(pdata); break;
 //				case COMM_REGC_SLEEP_TIME					 : error_num += SYS_sleep_response_time_set(pdata); break;
 //        case COMM_REGC_SYS_DEFAULT         : STO_default_sys();
-//				case COMM_REGA_STATUS					   : error_num += SYS_app_status_set(pdata); break;
+				case COMM_REGA_STATUS					   : error_num += SYS_app_status_set(pdata); break;
 //				case COMM_REGC_WAVE					     : error_num += WAVE_frequency_set(pdata); break;
 //				case COMM_REGC_TIMAVG					   : error_num += APP_FUNC_timavg_set(pdata); break;
 //				case COMM_REGC_SAMPLE_RATE		   : error_num += APP_FUNC_sample_rate_set(pdata); break;

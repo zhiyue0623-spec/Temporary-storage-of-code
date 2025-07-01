@@ -21,6 +21,7 @@ void SystemHardWareInit(void)
 {
 	delay_init(clocktype.sysclk);
 	delay_ms(50);
+	_24CL256_Init();
 	COMM_REG_init();
 	COMM_I2C_init();
 	ReceivesUserData();
@@ -29,7 +30,7 @@ void SystemHardWareInit(void)
 	SensorInit();
 	AUTOSEND_Init();
 	SYS_serirs_init();
-	
+	//set_i2c_addr_to_flash(&comm_i2c_sto.addr);//要放在COMM_I2C_init后面
 	StartRtcWakeUpTimer(clocktype.rtcclk);//设置rtc周期唤醒
 }
 

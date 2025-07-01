@@ -42,44 +42,17 @@
 //#define APP_DATA_DEPTH                  APP_DATA_MAXBYTE/APP_DATA_WIDTH   
 
 
-#define STO_DATA_HEAD 							0XA6
-
-#define STO_DATA_ADDR_BASE      8
 #define STO_DATA_NULL  					0x00
+#define STO_DATA_START_ADDR     10
+#define STO_DATA_END_ADDR				64*40
 
-typedef struct
-{
-	u8 sto_head;
-	SYS_STO_HandleTypeDef sto_sys;
-} STO_HandleTypeDef;
+#define STO_DATA_SYS_SN_ADDR  					STO_DATA_START_ADDR				//–Ú¡–∫≈
+#define STO_DATA_SYS_SN_SIZE  					SYS_SERIRS_SIZE
+#define STO_DATA_I2C_ADDR								(STO_DATA_SYS_SN_ADDR+STO_DATA_SYS_SN_SIZE)	
+#define STO_DATA_I2C_SIZE								2
+#define STO_DATA_AUTOSEND_TIME_ADDR			(STO_DATA_I2C_ADDR+STO_DATA_I2C_SIZE)
+#define STO_DATA_AUTOSEND_TIME_SIZE			2
 
-#define STO_DATA_HEAD_ADDR      		offsetof(STO_HandleTypeDef, sto_head)
-#define STO_DATA_HEAD_SIZE  				(sizeof(u8))
-#define STO_DATA_SYS_ADDR      			offsetof(STO_HandleTypeDef, sto_sys)
-#define STO_DATA_SYS_SIZE  					(sizeof(SYS_STO_HandleTypeDef))
-//#define STO_DATA_SENSOR_ADDR  			offsetof(STO_HandleTypeDef, sto_sensor)
-//#define STO_DATA_SENSOR_SIZE  			(sizeof(SENSOR_STO_HandleTypeDef))
-//#define STO_DATA_COMM_I2C_ADDR      offsetof(STO_HandleTypeDef, sto_comm_i2c)
-//#define STO_DATA_COMM_I2C_SIZE  		(sizeof(COMM_I2C_STO_HandleTypeDef))
-//#define STO_DATA_COMM_UART_ADDR     offsetof(STO_HandleTypeDef, sto_comm_uart)
-//#define STO_DATA_COMM_UART_SIZE  		(sizeof(COMM_UART_STO_HandleTypeDef))	
-//#define STO_DATA_COMM_REG_ADDR      offsetof(STO_HandleTypeDef, sto_comm_reg)
-//#define STO_DATA_COMM_REG_SIZE  		(sizeof(COMM_REG_STO_HandleTypeDef))
-//#define STO_DATA_WAVE_ADDR      		offsetof(STO_HandleTypeDef, sto_wave_freq)
-//#define STO_DATA_WAVE_SIZE  				(sizeof(u16))
-//#define STO_DATA_APP_FUNC_ADDR      offsetof(STO_HandleTypeDef, sto_app_func)
-//#define STO_DATA_APP_FUNC_SIZE  		(sizeof(APP_FUNC_STO_HandleTypeDef))
-//#define STO_DATA_FLOW_ADDR      		offsetof(STO_HandleTypeDef, sto_flow)
-//#define STO_DATA_FLOW_SIZE  				(sizeof(FLOW_STO_HandleTypeDef))
-//#define STO_DATA_ALARM_ADDR      		offsetof(STO_HandleTypeDef, sto_alarm)
-//#define STO_DATA_ALARM_SIZE  				(sizeof(ALARM_STO_HandleTypeDef))
-//#define STO_DATA_ANALOG_ADDR      	offsetof(STO_HandleTypeDef, sto_analog)
-//#define STO_DATA_ANALOG_SIZE  			(sizeof(ANALOG_STO_HandleTypeDef))
-//#define STO_DATA_KEY_ADDR      			offsetof(STO_HandleTypeDef, sto_key)
-//#define STO_DATA_KEY_SIZE  					(sizeof(KEY_STO_HandleTypeDef))
-//#define STO_DATA_PLUSE_ADDR      		offsetof(STO_HandleTypeDef, sto_pluse)
-//#define STO_DATA_PLUSE_SIZE  				(sizeof(PLUSE_STO_HandleTypeDef))
-#define STO_DATA_SIZE 							(sizeof(STO_HandleTypeDef))
 
 #define STO_ERROR_OK     			  0
 #define STO_ERROR_ERASE    			1

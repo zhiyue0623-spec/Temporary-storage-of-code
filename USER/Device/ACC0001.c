@@ -3,7 +3,6 @@
 
 
 Sensor_Module_Typedef 		SensorModule = {0};
-u32 count=0;
 
 
 
@@ -29,8 +28,6 @@ STAFeedback Sensor_Val_set(u8 addr,u8 *pdata)
 	SensorModule.CO2_VAL 		= temp[6];
 	SensorModule.CH2O_VAL 	= temp[7];
 	SensorModule.TVOC_VAL 	= temp[8];
-	if(count==0xFFFFFFFF)count=0;
-	count++;
 //	if(STO_data_save(STO_DATA_SYS_ADDR, (u8 *)&sys_sto, STO_DATA_SYS_SIZE))
 //		return FALSE;
 	return OK;
